@@ -98,12 +98,13 @@ idf.py -p COMx flash monitor
 
 - **Унікальний лише код підключення.** Passcode, discriminator, salt і verifier згенеровані для цієї плати.
   DAC, PAI і CD тестові та однакові для всіх, тому Apple Home покаже попередження про несертифікований аксесуар. Це очікувано.
-- **Файли зберігаються поза репозиторієм:** образ `D:\ESPproject\factory_fctry.bin` і QR-код `D:\ESPproject\wol-qrcode.png`
+- **Файли лежать у корені проєкту, але виключені з git** (`.gitignore`: `*fctry*.bin`, `*qrcode*.png`):
+  образ `factory_fctry.bin` і QR-код `wol-qrcode.png`
   (оригінали в WSL: `~/mfg-out2/fff1_8000/<UUID>/`, разом з `onb_codes.csv`).
   Не публікуйте QR, ручний код і passcode та не додавайте їх у git.
 - **`idf.py flash` не записує `fctry`, а `idf.py erase-flash` стирає його.** Після стирання запишіть той самий образ знову,
   і QR лишиться чинним:
-  `python -m esptool --chip esp32s3 -p COM4 write-flash 0x620000 D:\ESPproject\factory_fctry.bin`.
+  `python -m esptool --chip esp32s3 -p COM4 write-flash 0x620000 factory_fctry.bin` (з теки проєкту).
   Налаштування WoL після `erase-flash` теж треба ввести на веб-сторінці заново.
 - **Скидання кнопкою BOOT** стирає лише дані Matter і налаштування WoL, розділ `fctry` залишається.
 - **Перевірка:** у лозі монітора discriminator має бути значенням з `onb_codes.csv`, а не стандартним `3840`.
