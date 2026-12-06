@@ -1,5 +1,6 @@
 #include "reset_button.h"
 #include "settings.h"
+#include "status_led.h"
 #include <esp_matter.h>
 #include <esp_log.h>
 #include <driver/gpio.h>
@@ -12,11 +13,22 @@ static constexpr gpio_num_t BUTTON_GPIO   = GPIO_NUM_0;   // кнопка BOOT �
 static constexpr int        POLL_MS       = 50;
 static constexpr int        HOLD_RESET_MS = 5000;
 
+static bool pressed() { return gpio_get_level(BUTTON_GPIO) == 0; }   // active low
+
 static void button_task(void *) {
+    // Якщо кнопку все ще тримають після старту (наприклад, одразу після скидання),
+    // ігноруємо її до відпускання: без цього індикатор знову світився б постійно,
+    // а подальше утримання запустило б повторне скидання.
+    if (pressed()) {
+        ESP_LOGI(TAG, "Кнопку утримують під час старту — чекаю, поки відпустять");
+        while (pressed()) vTaskDelay(pdMS_TO_TICKS(POLL_MS));
+    }
+
     int held_ms = 0;
     bool warned = false;
     for (;;) {
-        if (gpio_get_level(BUTTON_GPIO) == 0) {            // натиснута (active low)
+        if (pressed()) {
+            if (held_ms == 0) status_led_set_button_held(true);   // синій, поки кнопку тримають
             held_ms += POLL_MS;
             if (!warned && held_ms >= 1000) {
                 ESP_LOGW(TAG, "Тримайте ще %d с для factory reset", (HOLD_RESET_MS - held_ms) / 1000);
@@ -24,12 +36,17 @@ static void button_task(void *) {
             }
             if (held_ms >= HOLD_RESET_MS) {
                 ESP_LOGW(TAG, "Factory reset!");
+                // Скидання прийнято: одразу перемикаємо індикатор на блимання
+                // (очікування додавання в Matter), навіть якщо палець ще на кнопці.
+                status_led_set_button_held(false);
+                status_led_set_awaiting_commissioning(true);
                 settings_erase();
                 esp_matter::factory_reset();               // стирає дані Matter і перезавантажує
                 vTaskDelay(portMAX_DELAY);
             }
         } else {
             if (warned) ESP_LOGI(TAG, "Кнопку відпущено, factory reset скасовано");
+            if (held_ms > 0) status_led_set_button_held(false);
             held_ms = 0;
             warned  = false;
         }

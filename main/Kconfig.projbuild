@@ -1,0 +1,11 @@
+menu "MetterWoL"
+
+    config WOL_LED_GPIO
+        int "GPIO вбудованого RGB-світлодіода (WS2812)"
+        range -1 48
+        default 48
+        help
+            GPIO адресного RGB-світлодіода на платі.
+            ESP32-S3-DevKitC-1 v1.0: 48, v1.1: 38. -1 вимикає індикацію.
+
+endmenu

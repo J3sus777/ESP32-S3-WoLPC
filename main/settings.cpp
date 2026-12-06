@@ -60,12 +60,20 @@ static bool hash_pass(const uint8_t salt[16], const char *pass, uint8_t out[32])
     return st == PSA_SUCCESS && olen == 32;
 }
 
-void settings_init() {
-    std::lock_guard<std::mutex> lk(g_mtx);
+// Значення за замовчуванням: IP 0.0.0.0, MAC 00:00:00:00:00:00, порт 9, без пароля.
+// Викликати під g_mtx.
+static void load_defaults_locked() {
     memset(&g_cfg, 0, sizeof(g_cfg));
     strcpy(g_cfg.ip, "0.0.0.0");
     g_cfg.port = 9;
     g_has_pass = false;
+    memset(g_salt, 0, sizeof(g_salt));
+    memset(g_hash, 0, sizeof(g_hash));
+}
+
+void settings_init() {
+    std::lock_guard<std::mutex> lk(g_mtx);
+    load_defaults_locked();
 
     nvs_handle_t h;
     if (nvs_open(NS, NVS_READONLY, &h) != ESP_OK) return;
@@ -158,10 +166,18 @@ const char *settings_set_password(const char *pass) {
 
 void settings_erase() {
     nvs_handle_t h;
-    if (nvs_open(NS, NVS_READWRITE, &h) == ESP_OK) {
-        nvs_erase_all(h);
-        nvs_commit(h);
+    esp_err_t err = nvs_open(NS, NVS_READWRITE, &h);
+    if (err == ESP_OK) {
+        err = nvs_erase_all(h);
+        if (err == ESP_OK) err = nvs_commit(h);
         nvs_close(h);
+    } else if (err == ESP_ERR_NVS_NOT_FOUND) {
+        err = ESP_OK;                      // налаштувань ще не було — стирати нічого
     }
-    ESP_LOGW(TAG, "WoL settings erased");
+    if (err != ESP_OK) ESP_LOGE(TAG, "Не вдалося стерти налаштування WoL: %s", esp_err_to_name(err));
+
+    // Скинути й копію в пам'яті, щоб веб-сторінка одразу показувала значення за замовчуванням
+    std::lock_guard<std::mutex> lk(g_mtx);
+    load_defaults_locked();
+    ESP_LOGW(TAG, "Налаштування WoL скинуто: IP 0.0.0.0, MAC 00:00:00:00:00:00, порт 9, без пароля");
 }

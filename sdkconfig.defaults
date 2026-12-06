@@ -23,6 +23,9 @@ CONFIG_ENABLE_WIFI_AP=n
 CONFIG_LWIP_HOOK_IP6_ROUTE_DEFAULT=y
 CONFIG_LWIP_HOOK_ND6_GET_GW_DEFAULT=y
 
+# Вбудований RGB-світлодіод (WS2812): ESP32-S3-DevKitC-1 v1.0 -> 48, v1.1 -> 38, -1 = вимкнено
+CONFIG_WOL_LED_GPIO=48
+
 # 2 endpoint-и: root node (0) і On/Off Plug-in Unit (1) для перемикача ПК
 CONFIG_ESP_MATTER_MAX_DYNAMIC_ENDPOINT_COUNT=2
 
