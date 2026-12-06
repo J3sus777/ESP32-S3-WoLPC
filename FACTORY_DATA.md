@@ -175,12 +175,14 @@ ls -l ~/mfg-out2/fff1_8000/*/*-partition.bin
 
 В `partition.csv` мають бути рядки `dac-cert`, `pai-cert`, `cert-dclrn` і `verifier`. Якщо в консолі інструмента є рядок `Do not include the device attestation certificates`, значить DAC/PAI не передано, і образ не підійде.
 
-Скопіюйте результат у Windows (поза теку проєкту), команди теж у WSL Ubuntu:
+Скопіюйте результат у корінь проєкту у Windows, команди теж у WSL Ubuntu:
 
 ```bash
-cp ~/mfg-out2/fff1_8000/*/*-partition.bin /mnt/d/ESPproject/factory_fctry.bin
-cp ~/mfg-out2/fff1_8000/*/*-qrcode.png    /mnt/d/ESPproject/wol-qrcode.png
+cp ~/mfg-out2/fff1_8000/*/*-partition.bin /mnt/d/ESPproject/MetterWoL/factory_fctry.bin
+cp ~/mfg-out2/fff1_8000/*/*-qrcode.png    /mnt/d/ESPproject/MetterWoL/wol-qrcode.png
 ```
+
+Обидва файли виключені з git правилами `*fctry*.bin` і `*qrcode*.png` у `.gitignore`, тож у репозиторій вони не потраплять.
 
 ## Крок 5. Налаштування прошивки (Windows, IDFv6.1.1)
 
@@ -215,7 +217,7 @@ Select-String -Path sdkconfig -Pattern "FACTORY_DATA_PROVIDER|FACTORY_PARTITION_
 ```powershell
 idf.py -p COM4 erase-flash
 idf.py -p COM4 flash
-python -m esptool --chip esp32s3 -p COM4 write-flash 0x620000 D:\ESPproject\factory_fctry.bin
+python -m esptool --chip esp32s3 -p COM4 write-flash 0x620000 D:\ESPproject\MetterWoL\factory_fctry.bin
 idf.py -p COM4 monitor
 ```
 
