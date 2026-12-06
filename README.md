@@ -1,6 +1,6 @@
 # MetterWoL
 
-Перемикач Matter для Apple Home, який вмикає ПК через Wake-on-LAN.
+Перемикач Matter, який вмикає ПК через Wake-on-LAN.
 
 Плата ESP32-S3 підключається до Wi-Fi і з'являється в Home як розетка (Matter On/Off Plug-in Unit).
 Коли перемикач вмикають, плата надсилає ПК Magic Packet. Стан перемикача береться з ping:
@@ -54,10 +54,9 @@
 
 ### Обладнання
 - ESP32-S3 N16R8 (16 МБ flash, 8 МБ Octal PSRAM).
-- Хаб Apple Home з підтримкою Matter (HomePod або Apple TV).
 
 ### Програмне забезпечення
-- ESP-IDF **v6.1.1**, встановлений через EIM у Windows.
+- ESP-IDF **v6.1.1**, встановлений через EIM у Windows. https://www.youtube.com/watch?v=B9qfu6zl3gg&t=392s
   Збирати тільки в Windows через `idf.py`, не в WSL: `esp_matter` 1.6.1 не збирається в WSL на новіших ESP-IDF / GCC.
 - Лише для генерації заводських даних: WSL2 з Ubuntu і `esp-matter-mfg-tool` (у Python venv).
   Див. [FACTORY_DATA.md](FACTORY_DATA.md).
