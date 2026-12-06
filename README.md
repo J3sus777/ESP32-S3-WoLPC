@@ -56,7 +56,7 @@
 - ESP32-S3 N16R8 (16 МБ flash, 8 МБ Octal PSRAM).
 
 ### Програмне забезпечення
-- ESP-IDF **v6.1.1**, встановлений через EIM у Windows. https://www.youtube.com/watch?v=B9qfu6zl3gg&t=392s
+- ESP-IDF **v6.1.1**, встановлений через EIM у Windows: [Відео встановлення ESP-IDF **v6.1.1**](https://www.youtube.com/watch?v=B9qfu6zl3gg&t=392s).
   Збирати тільки в Windows через `idf.py`, не в WSL: `esp_matter` 1.6.1 не збирається в WSL на новіших ESP-IDF / GCC.
 - Лише для генерації заводських даних: WSL2 з Ubuntu і `esp-matter-mfg-tool` (у Python venv).
   Див. [FACTORY_DATA.md](FACTORY_DATA.md).
