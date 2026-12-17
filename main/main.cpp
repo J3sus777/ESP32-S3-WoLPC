@@ -13,6 +13,7 @@
 #include "pc_monitor.h"
 #include "reset_button.h"
 #include "status_led.h"
+#include "diag.h"
 
 using namespace esp_matter;
 using namespace chip::app::Clusters;
@@ -143,6 +144,7 @@ static void nvs_init() {
 
 extern "C" void app_main() {
     nvs_init();
+    diag_init();
     settings_init();
     status_led_start();
     reset_button_start();
@@ -176,4 +178,5 @@ extern "C" void app_main() {
 
     web_cfg_start();
     pc_monitor_start(ep_id);
+    diag_start();
 }

@@ -12,7 +12,7 @@ pc_cfg_t    settings_get();                      // копія поточних 
 // nullptr = успіх, інакше текст помилки
 const char *settings_set(const char *ip, const char *mac, int port);
 
-// Пароль веб-інтерфейсу (зберігається як SHA-256 з сіллю)
+// Пароль веб-інтерфейсу (PBKDF2-HMAC-SHA256 з сіллю; старий SHA-256 мігрується при вході)
 bool        settings_has_password();
 bool        settings_check_password(const char *pass);
 const char *settings_set_password(const char *pass);   // nullptr = успіх

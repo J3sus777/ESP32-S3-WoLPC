@@ -108,7 +108,7 @@ static void monitor_task(void *) {
             g_online = false;
         } else if (have_ip()) {
             bool ok = ping_once(c.ip);
-            ESP_LOGI(TAG, "ping %s -> %s (fails=%d)", c.ip, ok ? "OK" : "FAIL", (int)g_fails);
+            ESP_LOGD(TAG, "ping %s -> %s (fails=%d)", c.ip, ok ? "OK" : "FAIL", (int)g_fails);
             if (ok) {
                 g_fails = 0;
                 g_online = true;
