@@ -24,7 +24,7 @@
 |---|---|
 | (PowerShell Windows) | звичайний PowerShell у Windows (де зазначено, від імені адміністратора) |
 | (WSL Ubuntu) | консоль Ubuntu (WSL2) |
-| (IDFv6.1.1) | термінал ESP-IDF v6.1.1 у Windows: «ESP-IDF PowerShell» або термінал VS Code з активованим середовищем IDF v6.1.1, у теці проєкту `D:\ESPproject\MetterWoL` |
+| (IDFv6.1.1) | термінал ESP-IDF v6.1.1 у Windows: «ESP-IDF PowerShell» або термінал VS Code з активованим середовищем IDF v6.1.1, у теці проєкту `D:\ESPproject\MetterWoL\PCWoL-ESP32-S3` |
 
 ## Крок 0. Встановлення WSL2 та Ubuntu (Windows)
 
@@ -178,8 +178,8 @@ ls -l ~/mfg-out2/fff1_8000/*/*-partition.bin
 Скопіюйте результат у корінь проєкту у Windows, команди теж у WSL Ubuntu:
 
 ```bash
-cp ~/mfg-out2/fff1_8000/*/*-partition.bin /mnt/d/ESPproject/MetterWoL/factory_fctry.bin
-cp ~/mfg-out2/fff1_8000/*/*-qrcode.png    /mnt/d/ESPproject/MetterWoL/wol-qrcode.png
+cp ~/mfg-out2/fff1_8000/*/*-partition.bin /mnt/d/ESPproject/MetterWoL/PCWoL-ESP32-S3/factory_fctry.bin
+cp ~/mfg-out2/fff1_8000/*/*-qrcode.png    /mnt/d/ESPproject/MetterWoL/PCWoL-ESP32-S3/wol-qrcode.png
 ```
 
 Обидва файли виключені з git правилами `*fctry*.bin` і `*qrcode*.png` у `.gitignore`, тож у репозиторій вони не потраплять.
@@ -217,7 +217,7 @@ Select-String -Path sdkconfig -Pattern "FACTORY_DATA_PROVIDER|FACTORY_PARTITION_
 ```powershell
 idf.py -p COM4 erase-flash
 idf.py -p COM4 flash
-python -m esptool --chip esp32s3 -p COM4 write-flash 0x620000 D:\ESPproject\MetterWoL\factory_fctry.bin
+python -m esptool --chip esp32s3 -p COM4 write-flash 0x620000 D:\ESPproject\MetterWoL\PCWoL-ESP32-S3\factory_fctry.bin
 idf.py -p COM4 monitor
 ```
 

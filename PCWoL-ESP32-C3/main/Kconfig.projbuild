@@ -1,0 +1,54 @@
+menu "MetterWoL"
+
+    config WOL_LED_GPIO
+        int "GPIO вбудованого світлодіода"
+        range -1 21
+        default 8
+        help
+            ESP32-C3 SuperMini: синій світлодіод на GPIO8. -1 вимикає індикацію.
+
+    config WOL_LED_ACTIVE_LOW
+        bool "Світлодіод світиться при низькому рівні"
+        default y
+        help
+            На ESP32-C3 SuperMini світлодіод підключений до 3V3, тому вмикається рівнем 0.
+
+    config WOL_BUTTON_GPIO
+        int "GPIO кнопки скидання (BOOT)"
+        range 0 21
+        default 9
+        help
+            ESP32-C3: кнопка BOOT на GPIO9.
+
+    config WOL_WIFI_MAX_TX_POWER
+        int "Максимальна потужність Wi-Fi, одиниці 0,25 dBm (0 = без обмеження)"
+        range 0 84
+        default 34
+        help
+            ESP32-C3 SuperMini часто не може підключитися до роутера на повній потужності.
+            34 = 8,5 dBm. Якщо зв'язок слабкий, спробуйте 44 (11 dBm) або 52 (13 dBm).
+
+    config WOL_WEB_IDLE_TIMEOUT_S
+        int "Вихід з веб-інтерфейсу після бездіяльності, с"
+        range 30 3600
+        default 120
+        help
+            Сесія веб-інтерфейсу завершується, якщо від браузера не було запитів
+            протягом цього часу. Діє лише коли пароль задано.
+
+    config WOL_DIAG_INTERVAL_S
+        int "Інтервал діагностичного звіту (heap), с"
+        range 0 3600
+        default 60
+        help
+            Як часто писати в лог стан пам'яті. 0 — лише один звіт після старту.
+
+    config WOL_DIAG_VERBOSE
+        bool "Детальна діагностика: таблиця задач і запасу стеків"
+        default n
+        select FREERTOS_USE_TRACE_FACILITY
+        help
+            До кожного звіту додається таблиця задач FreeRTOS з мінімальним
+            запасом стеку (у байтах). Для аудиту; у робочій збірці вимкнено.
+
+endmenu

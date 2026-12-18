@@ -1,5 +1,6 @@
 #include "diag.h"
 #include <esp_system.h>
+#include <esp_app_desc.h>
 #include <esp_heap_caps.h>
 #include <esp_timer.h>
 #include <esp_log.h>
@@ -67,7 +68,7 @@ static void count_boot() {
     nvs_set_u32(h, key, by_reason);
     nvs_commit(h);
     nvs_close(h);
-    ESP_LOGI(TAG, "Старт #%lu, причина: %s (вже %lu раз)", (unsigned long)g_boots, reason_str(g_reason),
+    ESP_LOGI(TAG, "Прошивка %s, старт #%lu, причина: %s (вже %lu раз)", esp_app_get_description()->version, (unsigned long)g_boots, reason_str(g_reason),
              (unsigned long)by_reason);
 }
 
@@ -137,6 +138,7 @@ void diag_start() {
 void diag_status_text(char *buf, size_t len) {
     int64_t up = esp_timer_get_time() / 1000000;
     snprintf(buf, len,
+             "Прошивка: %s\n"
              "Час роботи: %lld д %02lld:%02lld\n"
              "Остання причина перезавантаження: %s (старт #%lu)\n"
              "Внутрішня RAM: вільно %u КБ, мінімум %u КБ, найбільший блок %u КБ\n"
@@ -144,7 +146,7 @@ void diag_status_text(char *buf, size_t len) {
              "PSRAM: вільно %u КБ\n"
 #endif
              "Невдалих виділень пам'яті: %lu",
-             up / 86400, (up / 3600) % 24, (up / 60) % 60,
+             esp_app_get_description()->version, up / 86400, (up / 3600) % 24, (up / 60) % 60,
              reason_str(g_reason), (unsigned long)g_boots,
              (unsigned)(heap_caps_get_free_size(MALLOC_CAP_INTERNAL) / 1024),
              (unsigned)(heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL) / 1024),

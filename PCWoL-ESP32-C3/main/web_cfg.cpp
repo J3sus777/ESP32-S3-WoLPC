@@ -276,7 +276,7 @@ static esp_err_t send_page(httpd_req_t *req, const std::string &msg) {
 <button type="submit">Зберегти налаштування</button></form>
 <form action="/wake" method="POST"><button class="w" type="submit">Тест: увімкнути ПК зараз</button></form>)HTML";
 
-    char st[384];
+    char st[512];
     diag_status_text(st, sizeof(st));
     h += "<h3>Стан</h3><pre>" + html_escape(st) + "</pre>";
 

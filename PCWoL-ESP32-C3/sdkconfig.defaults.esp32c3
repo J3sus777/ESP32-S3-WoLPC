@@ -1,0 +1,10 @@
+CONFIG_IDF_TARGET="esp32c3"
+
+# ESP32-C3 SuperMini: вбудований флеш 4 МБ, PSRAM немає
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+
+# Консоль і прошивка через вбудований USB-Serial-JTAG (USB-C на платі)
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+
+# Слот OTA 1,875 МБ: оптимізація за розміром, щоб прошивка мала запас
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
